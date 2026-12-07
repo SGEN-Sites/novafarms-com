@@ -90,8 +90,10 @@ p{margin:0 0 1em}
 .storechip__dot svg{width:16px;height:16px}
 .storechip b{display:block;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .storechip small{opacity:.8;font-size:.8125rem}
-.burger{display:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--lime);color:var(--navy);cursor:pointer;place-items:center}
-.burger i{display:block;width:20px;height:2px;background:currentColor;margin:4px auto;transition:transform .35s var(--out),opacity .2s}
+/* the three bars stack 6px apart (2px bar, 2px margins) and are centred as one group. The grid used to stretch its
+   rows over the whole 48px circle, which put the bars near its edge, and the open-state X (translateY 6px) never met */
+.burger{display:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--lime);color:var(--navy);cursor:pointer;place-content:center;justify-items:center}
+.burger i{display:block;width:20px;height:2px;background:currentColor;margin:2px 0;transition:transform .35s var(--out),opacity .2s}
 .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .burger[aria-expanded="true"] i:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
@@ -239,7 +241,8 @@ p{margin:0 0 1em}
   .hd__r .btn{display:none}
   .ft__cols{grid-template-columns:1fr 1fr}
   .ft__stores{grid-template-columns:1fr 1fr}
-  .btn{min-height:52px;font-size:.85rem}
+  /* phones: every call-to-action button spans its column, label on the left and the arrow disc on the right */
+  .btn{display:flex;width:100%;justify-content:space-between;min-height:52px;font-size:.85rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
