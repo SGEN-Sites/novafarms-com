@@ -217,7 +217,10 @@ p{margin:0 0 1em}
 .ft__stores b{color:var(--white);font:800 .95rem/1.1 var(--disp);text-transform:uppercase}
 .ft__mark{position:relative;margin:clamp(50px,7vw,90px) calc(-1*var(--g)) 0;padding:0 var(--g);pointer-events:none}
 .ft__mark img{width:100%;height:auto;opacity:.95}
-.ft__mark::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,var(--white-35) 45%,transparent 60%);background-size:250% 100%;mix-blend-mode:overlay;animation:sweep 11s linear infinite}
+/* one sheen per loop: the image does not repeat, so each pass starts and ends off the wordmark (a repeated copy was
+   half-way across when the loop restarted, and vanished at once); the mask fades the sheen out before the top and
+   bottom of the box, where it used to stop in a straight line */
+.ft__mark::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,var(--white-35) 45%,transparent 60%);background-size:250% 100%;background-repeat:no-repeat;mask-image:linear-gradient(180deg,transparent,var(--night) 18%,var(--night) 82%,transparent);mix-blend-mode:overlay;animation:sweep 11s linear infinite}
 @keyframes sweep{from{background-position:150% 0}to{background-position:-100% 0}}
 .ft__legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;margin-top:30px;font-size:.9rem;color:var(--muted-on-dark)}
 .ft__legal p{margin:0}

@@ -2,7 +2,9 @@
 
 /* 1 hero: the sun over the farm rows becomes the Nova star */
 .h-hero{position:relative;isolation:isolate;min-height:max(680px,100svh);display:flex;align-items:center;color:var(--white);overflow:hidden;background:var(--navy)}
-.h-hero__canvas{position:absolute;left:50%;top:50%;width:max(100vw,100svh * 1.7917);aspect-ratio:2752/1536;translate:-50% calc(-50% + var(--py,0px));z-index:-3}
+/* the canvas is never shorter than the hero (min-height 680px = 1219px wide at this aspect ratio): on windows under
+   680px tall it was only the window's height and left a strip with no picture at the top of the hero */
+.h-hero__canvas{position:absolute;left:50%;top:50%;width:max(100vw,100svh * 1.7917,1219px);aspect-ratio:2752/1536;translate:-50% calc(-50% + var(--py,0px));z-index:-3}
 .h-hero__canvas picture,.h-hero__canvas img,.h-hero__canvas video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .h-hero__canvas video{opacity:0;transition:opacity 1.2s}
 .h-hero__canvas video.on{opacity:1}
@@ -41,7 +43,10 @@
 .h-cats__more{margin-top:22px}
 .h-cats__stage{position:relative;aspect-ratio:1/1;max-width:40rem;width:100%;justify-self:center}
 .h-cats__sun{position:absolute;inset:8% 0 0;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--sunburst);overflow:hidden;box-shadow:inset 0 -40px 60px -30px color-mix(in srgb,var(--sun-3) 50%,transparent)}
-.h-cats__sun::after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 100%,var(--white-22) 0 4deg,transparent 4deg 12deg);animation:rays 40s linear infinite}
+/* the rays turn about their own origin, the middle of the dome's base: the layer is a circle centred there and wider
+   than the dome is tall, so it covers the whole dome at every angle (a dome-sized box turning about its middle left
+   the dome's lower sides without rays, behind a moving straight edge) */
+.h-cats__sun::after{content:"";position:absolute;left:50%;top:100%;width:220%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(from 0deg at 50% 50%,var(--white-22) 0 4deg,transparent 4deg 12deg);animation:rays 40s linear infinite}
 @keyframes rays{to{transform:rotate(360deg)}}
 .h-cats__ground{position:absolute;left:-6%;right:-6%;bottom:-2px;height:16%;background:var(--field);border-radius:50% 50% 0 0/40% 40% 0 0}
 .h-cats__o{position:absolute;inset:6% 8% 12%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:end center;text-decoration:none;opacity:0;translate:0 60px;scale:.9;transition:opacity .45s,translate .7s var(--out),scale .7s var(--spring);pointer-events:none}
@@ -54,7 +59,10 @@
 
 /* 3 creed: three lines over the farm */
 .h-creed{position:relative;isolation:isolate;min-height:min(100svh,920px);display:grid;align-items:center;color:var(--white);overflow:hidden}
-.h-creed__bg{position:absolute;inset:-12% 0;z-index:-2;translate:0 var(--py,0px)}
+/* parallax: the photo reaches 12% of the band's height past each edge, and the scroll shift could ask for more (131px
+   at 1920x1080), showing a strip with no photo at the band's top or bottom. The shift stops at 9.5% of the photo's
+   own height (11.8% of the band's) */
+.h-creed__bg{position:absolute;inset:-12% 0;z-index:-2;translate:0 clamp(-9.5%,var(--py,0px),9.5%)}
 .h-creed__bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.62)}
 .h-creed::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--navy-85),var(--navy-25) 70%)}
 .h-creed__star{width:64px;margin-bottom:26px;color:var(--lime)}
@@ -195,6 +203,7 @@
   .h-perks__sun{bottom:-30%}
 }
 @media (max-width:37.4375rem){
-  .h-hero__canvas{width:max(100vw,100svh * .5581);aspect-ratio:1536/2752}
+  /* 380px wide at this aspect ratio is 681px tall: never shorter than the hero's 680px */
+  .h-hero__canvas{width:max(100vw,100svh * .5581,380px);aspect-ratio:1536/2752}
   .h-hero__pause{bottom:90px}
 }

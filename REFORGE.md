@@ -3,7 +3,7 @@
 - Source: (not recorded)
 - Preview: https://sgen-sites.github.io/novafarms-com/
 - Repo: https://github.com/SGEN-Sites/novafarms-com
-- Built: 2026-12-07T07:43:01.269Z
+- Built: 2026-12-07T08:21:27.070Z
 - Gate: READY  (5 pass / 0 fail / 1 unproven)
 
 Every publish is one commit in this repo. Nothing is force-pushed, so each edit is
